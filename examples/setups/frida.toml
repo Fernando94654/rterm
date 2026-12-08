@@ -1,0 +1,48 @@
+# Open with: rterm --setup frida   (or Ctrl+Shift+L inside rterm)
+# split = "vertical"   -> panes side by side
+# split = "horizontal" -> panes stacked top/bottom
+description = "Frida robot: bringup, teleop and local workspace"
+
+[[tabs]]
+title = "robot"
+layout = { split = "vertical", children = [
+  { pane = "bringup" },
+  { split = "horizontal", children = [{ pane = "teleop" }, { pane = "local" }] },
+] }
+
+[[tabs]]
+title = "monitor"
+layout = { split = "horizontal", children = [{ pane = "topics" }, { pane = "shell" }] }
+
+# Pane options: title, cwd, commands, run ("auto" | "wait"), delay_ms, color, theme
+[panes.bringup]
+title = "bringup"
+color = "#5a1e1e"                     # red tint = running on the robot
+commands = [
+  "ssh frida",                        # host alias from ~/.ssh/config, key auth
+  "source /opt/ros/humble/setup.bash",
+  "ros2 launch frida_bringup bringup.launch.py",
+]
+run = "auto"
+delay_ms = 1000                       # wait for ssh to connect between commands
+
+[panes.teleop]
+title = "teleop"
+color = "#5a1e1e"
+commands = ["ssh frida", "source /opt/ros/humble/setup.bash", "ros2 run teleop_twist_keyboard teleop_twist_keyboard"]
+run = "wait"                          # last command is typed, press Enter to start
+delay_ms = 1000
+
+[panes.local]
+title = "local"
+cwd = "~/frida_ws"
+commands = ["source /opt/ros/humble/setup.bash", "source install/setup.bash"]
+
+[panes.topics]
+title = "topics"
+cwd = "~/frida_ws"
+commands = ["source /opt/ros/humble/setup.bash", "ros2 topic list"]
+
+[panes.shell]
+title = "shell"
+theme = "solarized-dark"

@@ -1,0 +1,19 @@
+description = "Smoke test: auto, wait and colored panes"
+
+[[tabs]]
+title = "test"
+layout = { split = "vertical", children = [{ pane = "auto" }, { split = "horizontal", children = [{ pane = "wait" }, { pane = "plain" }] }] }
+
+[panes.auto]
+color = "#1e3a5a"
+commands = ["echo auto-ran on $HOSTNAME", "pwd"]
+delay_ms = 300
+
+[panes.wait]
+cwd = "/tmp"
+commands = ["echo this waits for Enter"]
+run = "wait"
+
+[[tabs]]
+title = "second"
+layout = { pane = "plain" }

@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=rterm
+Comment=Lightweight split terminal with preconfigured setups
+Exec=rterm
+Icon=utilities-terminal
+Terminal=false
+Categories=System;TerminalEmulator;
+StartupWMClass=dev.rterm.Rterm
+Actions=frida;
+
+[Desktop Action frida]
+Name=Open Frida setup
+Exec=rterm --setup frida
